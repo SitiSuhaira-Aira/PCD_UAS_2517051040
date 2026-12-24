@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignGuard Web — Penegasan Kontras & Tepi Rambu Jalan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>SignGuard Web</h1>
+    <p>Pra-Pemrosesan Citra Lalu Lintas: Penegasan Kontras, Reduksi Noise & Deteksi Tepi</p>
+  </header>
+
+  <main class="container">
+    <!-- Panel Kontrol -->
+    <aside class="control-panel">
+      <div class="control-group">
+        <label for="imageInput" class="btn-upload">Unggah Citra (PNG/JPG/JPEG)</label>
+        <input type="file" id="imageInput" accept="image/png, image/jpeg, image/jpg" />
+      </div>
+
+      <div class="control-group">
+        <h3>1. Perbaikan Kontras (RGB)</h3>
+        <label>
+          <input type="checkbox" id="enableStretch" checked />
+          Aktifkan Contrast Stretching
+        </label>
+        <label for="gammaSlider">Gamma Correction (γ): <span id="gammaValue">1.00</span></label>
+        <input type="range" id="gammaSlider" min="0.30" max="2.50" step="0.05" value="1.00" />
+      </div>
+
+      <div class="control-group">
+        <h3>2. Penyaringan Spasial (3x3)</h3>
+        <label for="filterSelect">Filter Reduksi Noise:</label>
+        <select id="filterSelect">
+          <option value="none">Tanpa Filter</option>
+          <option value="median" selected>Median Filter 3x3</option>
+          <option value="gaussian">Gaussian Filter 3x3</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <h3>3. Pelacakan Tepi & Segmentasi</h3>
+        <label for="outputMode">Mode Output Akhir:</label>
+        <select id="outputMode">
+          <option value="enhanced" selected>Hasil Perbaikan Kontras & Filter</option>
+          <option value="sobel">Deteksi Tepi Sobel</option>
+          <option value="otsu">Segmentasi Otsu Thresholding</option>
+          <option value="sobel_overlay">Overlay Tepi Sobel pada Citra</option>
+        </select>
+      </div>
+
+      <div class="button-row">
+        <button id="processBtn" class="btn-primary">Terapkan Proses</button>
+        <button id="resetBtn" class="btn-secondary">Reset</button>
+      </div>
+    </aside>
+
+    <!-- Area Perbandingan Canvas & Info Teknis -->
+    <section class="workspace">
+      <div class="canvas-grid">
+        <div class="canvas-card">
+          <h2>Citra Asli (Input)</h2>
+          <canvas id="originalCanvas"></canvas>
+        </div>
+        <div class="canvas-card">
+          <h2>Citra Hasil (Output)</h2>
+          <canvas id="outputCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Panel Informasi Teknis Pendukung -->
+      <div class="tech-panel">
+        <div class="tech-card">
+          <h3>Histogram Intensitas (Sebelum vs Sesudah)</h3>
+          <canvas id="histogramCanvas" width="420" height="160"></canvas>
+        </div>
+
+        <div class="tech-card">
+          <h3>Parameter & Kernel Teknis Aktif</h3>
+          <ul class="tech-list">
+            <li><strong>Resolusi Citra:</strong> <span id="imgDimension">-</span></li>
+            <li><strong>Rentang Intensitas RGB:</strong> <span id="minMaxInfo">-</span></li>
+            <li><strong>Nilai Threshold Otsu Otomatis:</strong> <span id="otsuValue">-</span></li>
+            <li><strong>Kernel / Operator Aktif:</strong> <span id="kernelName">-</span></li>
+          </ul>
+          <pre id="kernelMatrix" class="matrix-box">Menunggu citra diunggah...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/imageUtils.js"></script>
+  <script src="js/enhancement.js"></script>
+  <script src="js/filtersAndEdges.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
